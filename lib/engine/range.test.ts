@@ -202,3 +202,27 @@ describe("the extra-time span describes the journey above it", () => {
     }
   });
 });
+
+/**
+ * The set speed is a cruising speed. Roadworks, traffic and slip roads can only
+ * lower the average, so nobody arrives sooner than distance over speed. The
+ * lower bound used to be 5 % below that: 790 km at 130 km/h promised an average
+ * of 137.
+ */
+describe("the drive time never beats the set speed", () => {
+  it("has a lower bound at or above distance over speed", () => {
+    for (const car of getCars()) {
+      for (const speed of [100, 130, 150] as const) {
+        for (const km of [200, 520, 790]) {
+          const r = computeRange(car, 14, speed, 1, 2);
+          const p = computeTripPlan(car, r.midKm, km, speed, 1, r.lowKm, r.highKm, 14);
+          const floor = Math.round((km / speed) * 60);
+          const label = `${car.id}, ${km} km at ${speed}`;
+          expect(p.driveSpan.low, label).toBeGreaterThanOrEqual(floor);
+          expect(p.driveSpan.high, label).toBeGreaterThan(floor);
+          expect(p.totalSpan.low, label).toBeGreaterThanOrEqual(floor + p.extraSpan.low);
+        }
+      }
+    }
+  });
+});
