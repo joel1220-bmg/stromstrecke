@@ -365,8 +365,15 @@ export function computeTripPlan(
 
   const pessimistic = atMidStops(kw.low, rangeLow ?? rangeMid * 0.88);
   const optimistic = atMidStops(kw.high, rangeHigh ?? rangeMid * 1.1);
+  /*
+   * The set speed is a cruising speed, so distance over speed is the fastest
+   * this drive can possibly be, not its middle. The lower bound sat 5 % below
+   * that until 22.12.2026, which promised an average of 137 km/h to someone who
+   * had set 130. Traffic and roadworks only ever add time, hence the one-sided
+   * span. The 8 % on top is a seed value, not measured.
+   */
   const driveHigh = Math.round(mid.driveMin * 1.08);
-  const driveLow = Math.round(mid.driveMin * 0.95);
+  const driveLow = mid.driveMin;
   const extraLow = Math.min(optimistic.extraMin, Math.round(mid.extraMin * 0.9));
   const extraHigh = Math.max(pessimistic.extraMin, Math.round(mid.extraMin * 1.15));
   return {

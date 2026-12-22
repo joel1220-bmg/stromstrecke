@@ -38,9 +38,9 @@
      Landing this close to --color-muted (1.14:1 apart - practically the same
      shade) is deliberate: there was no lighter grey left that still cleared
      4.5:1 on canvas, and per WCAG 1.4.1 colour was never allowed to carry
-     this alone anyway. Pair it with components/ui/AssumedMarker.tsx (a
-     text+icon tag, not colour) wherever this token marks a value - that's
-     the non-colour channel the audit asked for. Don't lighten this token
+     this alone anyway. Pair it with a non-colour channel (italics today; a
+     text or icon tag would be stronger) wherever this token marks a value,
+     as the audit asked for. Don't lighten this token
      back up without rerunning both ratios above. */
   --color-assumed: #5f646b;
 
@@ -86,9 +86,9 @@
                                 clear 3:1, and can't while staying visibly
                                 "softer" than --color-data-range (matching
                                 its lightness would erase the distinction).
-                                Left as-is: it is the span's fill, and
-                                RangeBar.tsx draws the boundary as a
-                                --color-data-range border on top of it, the
+                                Left as-is: it is a span's fill, and the
+                                boundary has to be drawn as a solid
+                                stroke on top of it (see GermanyMap), the
                                 technique WCAG 1.4.11 itself suggests for a
                                 fill that can't carry the contrast alone. A
                                 consumer using this token as a fill WITHOUT

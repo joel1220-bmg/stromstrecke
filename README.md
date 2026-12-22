@@ -32,7 +32,7 @@ Die Rechnung liegt in [`lib/engine`](lib/engine): reine Funktionen, ohne I/O und
 - **Laden:** mit der mittleren Leistung zwischen 10 und 80 Prozent statt der Spitzenleistung aus dem Datenblatt, mit Temperaturfaktor. Geladen wird nur, was die Reststrecke braucht.
 - **Spannen statt Punktwerte:** Jede Zahl hat einen vorsichtigen und einen guten Fall. Lässt sich eine Grenze nicht begründen, wird die Spanne breiter, nicht schmaler.
 
-Die Fahrzeugdaten sind Orientierungswerte für 61 aktuelle Modelle. Einträge, die noch nicht gegen eine Herstellerquelle geprüft sind, sind in [`data/cars.de.json`](data/cars.de.json) als `UNVERIFIED` markiert.
+Die Fahrzeugdaten sind Orientierungswerte für 106 aktuelle Modelle. Davon sind 93 Einträge in [`data/cars.de.json`](data/cars.de.json) als `UNVERIFIED` markiert, weil ihre Prüfung noch nicht abgeschlossen ist.
 
 ## Technik
 
@@ -41,7 +41,7 @@ Die Fahrzeugdaten sind Orientierungswerte für 61 aktuelle Modelle. Einträge, d
 | Framework | Next.js 16 (App Router) als statischer Export, React 19, TypeScript |
 | Styling | Tailwind CSS 4, Systemschriften, Karte und Illustration als Inline-SVG |
 | Validierung | Zod für gespeicherte Entwürfe |
-| Tests | Vitest, über 160 Tests für Rechenmodell, Grenzfälle, Speicherung und Konfiguration |
+| Tests | Vitest, über 180 Tests für Rechenmodell, Grenzfälle, Speicherung und Konfiguration |
 | CI | GitHub Actions: Typprüfung, Tests, Lint und Build bei jedem Push |
 | Hosting | lima-city, Apache mit `.htaccess` für Sicherheits-Header und Caching |
 
@@ -50,7 +50,7 @@ Die Fahrzeugdaten sind Orientierungswerte für 61 aktuelle Modelle. Einträge, d
 ## Projektstruktur
 
 ```
-app/                 Seiten: Start, Berater, Impressum, Datenschutz
+app/                 Seiten: Start, Berater, Auto-Seiten mit Rechner, Impressum, Datenschutz
 components/advisor/  Fragebogen, Kontrollleiste, Ergebnis
 components/showroom/ Deutschlandkarte, Illustration, Karosserie-Icons
 components/ui/       wiederverwendbare Bausteine

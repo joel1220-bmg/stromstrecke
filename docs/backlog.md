@@ -122,16 +122,17 @@ nichts Live-Exklusives außer der Export-Einstellung und der `.htaccess`.
 1. **Handy.** Nach dem Absenden sieht man kein einziges Auto ohne zu scrollen,
    624 px Kopfbereich stehen davor. `components/ui/Disclosure.tsx` liegt fertig
    da, ist aber nicht eingehängt.
-2. **Katalog gegen echte Quellen prüfen.** Der Katalog ist am 13.09. von 33
-   auf 61 Autos gewachsen, und damit ist dieser Posten größer geworden, nicht
-   kleiner: 52 der 61 Autos sind als ungeprüft markiert, und bei zweien im
+2. **Katalog gegen echte Quellen prüfen.** Der Katalog ist bis zum 16.11.
+   auf 106 Autos gewachsen, und damit ist dieser Posten größer geworden, nicht
+   kleiner: 93 der 106 Autos sind als ungeprüft markiert, und bei zweien im
    Altbestand war die Ladeleistung nachweislich falsch. Dazu kommen 13
    Ladekurven-Einträge in `lib/engine/charge.ts`, die von einem Geschwister
    derselben Plattform abgeleitet sind. Abgeleitet ist nicht belegt: wird ein
    Geschwister korrigiert, müssen alle Einträge mit, die davon abgeschrieben
    wurden. Größter offener Posten, braucht Daten von außen.
 3. **Farbe allein als Signal.** Angenommene Werte stehen kursiv und grau, sonst
-   nichts. `components/ui/AssumedMarker.tsx` liegt fertig da, nicht eingehängt.
+   nichts. Der nie eingehängte `AssumedMarker` ist seit dem 22.12. entfernt und
+   liegt in der Git-Historie.
 4. **Nutzung bietet kein Weiß-ich-nicht**, ein Verstoß gegen `intake-lock.md`.
 5. **Touch-Ziele unter 44 px** in `ResultView` und `ControlBar`, dazu ein
    ungültiges `role="radio"` ohne `radiogroup` in `QuestionForm`.
