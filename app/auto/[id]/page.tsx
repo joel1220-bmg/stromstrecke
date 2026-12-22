@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { AUTO_MONTHS, AUTO_ROUTE_ID, autoPageData, carById, comparableCars } from "@/lib/autopage";
 import { AUTO_PAGE, BODY_CHIP, COPY, MONTH_LABEL, fillCopy } from "@/lib/copy";
 import { breadcrumbs, isoToDe, pageMeta, withSuffix } from "@/lib/seo";
-import { catalogAsOf, getCars, getRoute } from "@/lib/engine/evaluate";
+import { getCars, getRoute } from "@/lib/engine/evaluate";
 import { formatCarName } from "@/lib/engine/labels";
 
 /* One page per catalogue car, written out at build time (static export). An
@@ -57,7 +57,6 @@ export default async function AutoPage({ params }: { params: Promise<{ id: strin
   if (!car) notFound();
   const data = autoPageData(car);
   const name = formatCarName(car);
-  const asOf = catalogAsOf();
   const speed = (s: number) => formatDeUnit(s, "km/h");
   /* January at 130 km/h: the case beginners worry about, used for the facts,
      the comparison and the ranking below. */
@@ -222,7 +221,7 @@ export default async function AutoPage({ params }: { params: Promise<{ id: strin
 
       <p className="mt-10 text-sm text-muted">
         {fillCopy(AUTO_PAGE.listPrice, { price: formatDeUnit(car.listEur, "€") })}.{" "}
-        {fillCopy(COPY.carDataNote, { asOf: isoToDe(asOf ?? car.asOf) })} {COPY.carDataReport}
+        {fillCopy(COPY.carDataNote, { asOf: isoToDe(car.asOf) })} {COPY.carDataReport}
       </p>
     </article>
   );
