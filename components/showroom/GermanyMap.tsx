@@ -129,8 +129,8 @@ export function GermanyMap({ polyline, routeKm, rangeMid, stops }: Props) {
          *    facts, so the shape doesn't need to fight for attention.
          * 2. Corridor (reachable before the first stop): --color-data-range-soft,
          *    full opacity so the token's own audited color is what's on screen,
-         *    not a faded blend nobody computed. This is literally RangeBar's
-         *    span technique reused: a soft fill that can't (and needn't) carry
+         *    not a faded blend nobody computed. The technique:
+         *    a soft fill that can't (and needn't) carry
          *    3:1 on its own, with a solid stroke on top carrying the boundary
          *    — here that solid stroke is the route line itself (step 3).
          * 3. Route: --color-accent. 6.43:1 on the country fill, 7.60:1 on the
