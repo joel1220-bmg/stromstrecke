@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { CountedLink } from "@/components/CountedLink";
 import { ViewCount } from "@/components/ViewCount";
 import { OFFER_PAGE, fillCopy } from "@/lib/copy";
 import { OFFERS, OFFER_AS_OF } from "@/lib/offers";
@@ -42,17 +42,18 @@ export default function GeldPage() {
               <li key={fact}>{fact}</li>
             ))}
           </ul>
-          <Link
+          <CountedLink
             href={`/geld/${offer.id}/`}
+            event={`klick_geld_${offer.id}`}
             className="mt-5 inline-flex min-h-12 items-center rounded-full bg-gold px-7 text-base font-semibold text-graphite hover:bg-gold-dim"
           >
             {offer.button}
-          </Link>
+          </CountedLink>
         </section>
       ))}
 
       <p className="mt-8 text-sm text-muted">{fillCopy(OFFER_PAGE.asOf, { date: isoToDe(OFFER_AS_OF) })}</p>
-      <ViewCount page="geld" />
+      <ViewCount event="geld" />
     </article>
   );
 }

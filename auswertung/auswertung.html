@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auswertung Stromstrecke</title>
+<style>
+  :root { color-scheme: light; --line: #d8dcd6; --muted: #59635d; --accent: #1d5c4a; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 60rem; padding: 1.5rem 1rem 4rem; font: 1.0625rem/1.5 system-ui, sans-serif; color: #1c2420; background: #fafbf9; }
+  h1 { font-size: 1.75rem; margin: 0 0 .5rem; }
+  h2 { font-size: 1.25rem; margin: 2.5rem 0 .5rem; }
+  p { margin: .5rem 0; max-width: 45rem; }
+  .muted { color: var(--muted); }
+  .start { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 1rem 0; }
+  button, input::file-selector-button { font: inherit; font-weight: 600; min-height: 2.75rem; padding: 0 1rem; border: 2px solid var(--accent); border-radius: .5rem; background: #fff; color: var(--accent); cursor: pointer; }
+  input { font: inherit; max-width: 100%; }
+  .notice { border: 1px solid var(--line); background: #fff; border-radius: .5rem; padding: .75rem 1rem; }
+  .demo { background: #fff3d1; border-color: #d9b655; font-weight: 600; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  th, td { border-bottom: 1px solid var(--line); padding: .5rem .75rem; text-align: right; font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-weight: 600; color: var(--muted); }
+</style>
+</head>
+<body>
+<h1>Auswertung Stromstrecke</h1>
+<p>Laden Sie bei lima-city im Dateimanager die Monatsdatei aus dem Ordner <b>stromstrecke-zaehler</b> herunter und öffnen Sie sie hier. Mehrere Monate gehen auch. Die Dateien bleiben auf Ihrem Computer.</p>
+<div class="start">
+  <input id="datei" type="file" accept=".csv" multiple aria-label="Monatsdateien auswählen">
+  <button id="beispiel" type="button">Beispiel ansehen</button>
+</div>
+<main id="ergebnis"></main>
+
+<script id="rechnen">
+/* Only arithmetic in here: lib/auswertung.test.ts runs this block. */
+const MIN_VIEWS = 100;
+const MIN_CLICKS = 5;
+const BOX_CLICKS = ["klick_box_thg", "klick_box_foerderung"];
+
+/** Rows of all files; lines that are not from the counter are left out. */
+function parseCsv(texts) {
+  return texts.flatMap((text) => text.split(/\r?\n/)).flatMap((line) => {
+    const m = /^(\d{4}-\d\d(?:-\d\d)?);([a-z_]+);(gesamt|geraet|variante|auto|quelle);([^;]*);(\d+)$/.exec(line.trim());
+    return m ? [{ period: m[1], event: m[2], group: m[3], value: m[4], n: Number(m[5]) }] : [];
+  });
+}
+
+function sum(rows, events, group = "gesamt", value = "") {
+  return rows.reduce((t, r) => (events.includes(r.event) && r.group === group && r.value === value ? t + r.n : t), 0);
+}
+
+function values(rows, group) {
+  return [...new Set(rows.filter((r) => r.group === group).map((r) => r.value))].sort();
+}
+
+/** Clicks per view in percent, or null while the numbers are too small to mean anything. */
+function rate(clicks, views) {
+  return views >= MIN_VIEWS && clicks >= MIN_CLICKS ? (clicks / views) * 100 : null;
+}
+
+/** Two-proportion test at 95 %. Views are not independent people, so this is the lenient reading. */
+function compare(a, b) {
+  if ([a, b].some((v) => v.views < MIN_VIEWS) || a.clicks + b.clicks < 2 * MIN_CLICKS) return "zu wenig";
+  const pa = a.clicks / a.views;
+  const pb = b.clicks / b.views;
+  const p = (a.clicks + b.clicks) / (a.views + b.views);
+  const se = Math.sqrt(p * (1 - p) * (1 / a.views + 1 / b.views));
+  if (se === 0 || Math.abs(pa - pb) / se < 1.96) return "kein klarer Unterschied";
+  return pa > pb ? "A" : "B";
+}
+</script>
+
+<script>
+const LINKS = {
+  klick_anbieter_geldfuereauto: "Geld für eAuto (THG)",
+  klick_anbieter_verivox_thg: "Verivox (THG)",
+  klick_anbieter_bund: "Förderzentrale des Bundes",
+  klick_anbieter_verivox_strom: "Verivox (Autostrom)",
+};
+const OFFERS = [
+  ["thg", "THG-Prämie", ["klick_anbieter_geldfuereauto", "klick_anbieter_verivox_thg"]],
+  ["foerderung", "Zuschuss", ["klick_anbieter_bund"]],
+  ["autostrom", "Autostrom", ["klick_anbieter_verivox_strom"]],
+];
+const out = document.getElementById("ergebnis");
+const num = (n) => n.toLocaleString("de-DE");
+const pct = (clicks, views) => {
+  const r = rate(clicks, views);
+  return r === null ? "noch zu wenig" : r.toLocaleString("de-DE", { maximumFractionDigits: 1 }) + "\u00a0%";
+};
+
+function el(tag, text, className) {
+  const e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  if (className) e.className = className;
+  return e;
+}
+function table(head, rows) {
+  const wrap = el("div", undefined, "scroll");
+  const t = el("table");
+  const tr = el("tr");
+  head.forEach((h) => { const th = el("th", h); th.scope = "col"; tr.append(th); });
+  t.append(el("thead"), el("tbody"));
+  t.tHead.append(tr);
+  rows.forEach((r) => { const row = el("tr"); r.forEach((c) => row.append(el("td", c))); t.tBodies[0].append(row); });
+  wrap.append(t);
+  return wrap;
+}
+const section = (title, ...parts) => out.append(el("h2", title), ...parts);
+
+function show(texts, demo) {
+  out.replaceChildren();
+  const rows = parseCsv(texts);
+  if (!rows.length) {
+    out.append(el("p", "In der Datei stehen keine Zahlen vom Zähler. Bitte die Datei aus dem Ordner stromstrecke-zaehler nehmen.", "notice"));
+    return;
+  }
+  const days = [...new Set(rows.filter((r) => r.period.length === 10).map((r) => r.period))].sort();
+  const de = (iso) => iso.split("-").reverse().join(".");
+  if (demo) out.append(el("p", "Das sind erfundene Beispielzahlen, keine echten Besucher.", "notice demo"));
+  out.append(el("p", `Zeitraum: ${de(days[0])} bis ${de(days[days.length - 1])}. Gezählt werden Aufrufe, nicht Personen. Eine Quote erscheint ab ${MIN_VIEWS} Aufrufen und ${MIN_CLICKS} Klicks.`, "muted"));
+
+  const carViews = sum(rows, ["auto"]);
+  const box = sum(rows, BOX_CLICKS);
+  section("Der Weg zum Anbieter", table(["Schritt", "Anzahl"], [
+    ["Startseite aufgerufen", num(sum(rows, ["start"]))],
+    ["Auto-Seite mit Hinweisbox aufgerufen", num(carViews)],
+    ["In der Hinweisbox geklickt", num(box)],
+    ["Übersicht „Geld fürs E-Auto“ aufgerufen", num(sum(rows, ["geld"]))],
+    ["Seite zu einem Angebot aufgerufen", num(sum(rows, OFFERS.map((o) => o[0])))],
+    ["Zum Anbieter geklickt", num(sum(rows, Object.keys(LINKS)))],
+  ]), el("p", `Klickquote der Hinweisbox: ${pct(box, carViews)}`));
+
+  section("Welches Angebot zieht?", table(["Angebot", "Klicks in der Box", "Klicks in der Übersicht", "Seite aufgerufen", "Zum Anbieter", "Quote"],
+    OFFERS.map(([id, name, links]) => {
+      const views = sum(rows, [id]);
+      const clicks = sum(rows, links);
+      return [name, id === "autostrom" ? "–" : num(sum(rows, [`klick_box_${id}`])), num(sum(rows, [`klick_geld_${id}`])), num(views), num(clicks), pct(clicks, views)];
+    })),
+    table(["Anbieter", "Klicks"], Object.entries(LINKS).map(([e, name]) => [name, num(sum(rows, [e]))])));
+
+  const [a, b] = ["A", "B"].map((v) => ({ views: sum(rows, ["auto"], "variante", v), clicks: sum(rows, BOX_CLICKS, "variante", v) }));
+  const verdict = compare(a, b);
+  section("Welcher Text zieht besser?", table(["Text", "Aufrufe", "Klicks", "Quote"], [
+    ["A: Fahren Sie schon elektrisch?", num(a.views), num(a.clicks), pct(a.clicks, a.views)],
+    ["B: Bis etwa 230 € im Jahr", num(b.views), num(b.clicks), pct(b.clicks, b.views)],
+  ]), el("p", {
+    "zu wenig": "Noch zu wenige Zahlen für einen Vergleich.",
+    "kein klarer Unterschied": "Kein klarer Unterschied. Der Abstand kann Zufall sein.",
+    A: "Text A liegt vorn, wahrscheinlich nicht nur durch Zufall.",
+    B: "Text B liegt vorn, wahrscheinlich nicht nur durch Zufall.",
+  }[verdict]), el("p", "Jedes Auto zeigt immer denselben Text. Ein sehr beliebtes Auto kann das Ergebnis deshalb verschieben.", "muted"));
+
+  const cars = values(rows, "auto").map((id) => ({ id, views: sum(rows, ["auto"], "auto", id), clicks: sum(rows, BOX_CLICKS, "auto", id) }))
+    .sort((x, y) => y.views - x.views || y.clicks - x.clicks);
+  section("Welche Auto-Seiten laufen am besten?", table(["Auto", "Aufrufe", "Klicks in der Box", "Quote"],
+    cars.slice(0, 15).map((c) => [c.id, num(c.views), num(c.clicks), pct(c.clicks, c.views)])));
+  if (cars.length > 15) out.append(el("p", `Die 15 meistbesuchten von ${cars.length} Autos.`, "muted"));
+
+  section("Handy oder Computer?", table(["Gerät", "Auto-Seiten", "Klicks in der Box", "Quote"], [["handy", "Handy, Tablet"], ["computer", "Computer"]].map(([v, name]) => {
+    const views = sum(rows, ["auto"], "geraet", v);
+    const clicks = sum(rows, BOX_CLICKS, "geraet", v);
+    return [name, num(views), num(clicks), pct(clicks, views)];
+  })));
+
+  const allViews = ["start", "auto", "geld", ...OFFERS.map((o) => o[0])];
+  const sources = values(rows, "quelle");
+  section("Woher kommen die Besucher?", sources.length
+    ? table(["Eigener Link", "Aufrufe"], sources.map((q) => [q, num(sum(rows, allViews, "quelle", q))]))
+    : el("p", "Noch kein Besuch über einen gekennzeichneten Link."),
+    el("p", "Zählt nur Links, die Sie selbst mit ?q=facebook, whatsapp, youtube, forum oder presse verteilen. Wie viele über Google kommen, steht in der Google Search Console.", "muted"));
+
+  section("Antworten", table(["Frage", "Ja", "Nein", "Kenne ich nicht"], [
+    ["Schon ein E-Auto?", num(sum(rows, ["antwort_eauto_ja"])), num(sum(rows, ["antwort_eauto_nein"])), "–"],
+    ["THG-Prämie schon beantragt?", ...["ja", "nein", "unbekannt"].map((x) => num(sum(rows, [`antwort_thg_${x}`])))],
+  ]));
+
+  section("Tag für Tag", table(["Tag", "Startseite", "Auto-Seiten", "Klicks in der Box", "Zum Anbieter"], days.reverse().map((d) => {
+    const day = rows.filter((r) => r.period === d);
+    return [de(d), ...[["start"], ["auto"], BOX_CLICKS, Object.keys(LINKS)].map((e) => num(sum(day, e)))];
+  })));
+}
+
+document.getElementById("datei").addEventListener("change", async (e) => {
+  if (e.target.files.length) show(await Promise.all([...e.target.files].map((f) => f.text())), false);
+});
+
+/* Invented numbers in the counter's own format, so the page can be tried without data. */
+document.getElementById("beispiel").addEventListener("click", () => {
+  const lines = [];
+  const add = (day, event, total, groups = {}) => {
+    lines.push(`${day};${event};gesamt;;${total}`);
+    for (const [group, parts] of Object.entries(groups)) {
+      for (const [value, n] of Object.entries(parts)) lines.push(`${day.slice(0, 7)};${event};${group};${value};${n}`);
+    }
+  };
+  for (let i = 1; i <= 14; i++) {
+    const day = `2027-01-${String(i).padStart(2, "0")}`;
+    const w = i % 7 < 2 ? 10 : 0;
+    add(day, "start", 30 + w, { quelle: { facebook: 6, whatsapp: 2 } });
+    add(day, "auto", 60 + w, {
+      geraet: { handy: 40 + w, computer: 20 },
+      variante: { A: 30 + w, B: 30 },
+      auto: { "skoda-elroq": 14 + w, "vw-id3": 18, "tesla-model-y": 16, "renault-5": 12 },
+    });
+    add(day, "klick_box_thg", 4, { geraet: { handy: 3, computer: 1 }, variante: { A: 1, B: 3 }, auto: { "skoda-elroq": 1, "vw-id3": 2, "renault-5": 1 } });
+    add(day, "klick_box_foerderung", 1, { geraet: { handy: 1 }, variante: { A: 1 }, auto: { "tesla-model-y": 1 } });
+    add(day, "geld", 5);
+    add(day, "klick_geld_thg", 2);
+    add(day, "klick_geld_autostrom", 1);
+    add(day, "thg", 6 + (i % 5));
+    add(day, "foerderung", 1);
+    add(day, "autostrom", 1);
+    add(day, "klick_anbieter_geldfuereauto", 1);
+    add(day, "klick_anbieter_verivox_thg", 2);
+    add(day, "antwort_eauto_ja", 1);
+    add(day, "antwort_eauto_nein", 2);
+    add(day, "antwort_thg_unbekannt", 1);
+  }
+  show([lines.join("\n")], true);
+});
+</script>
+</body>
+</html>

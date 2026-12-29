@@ -14,7 +14,8 @@ export type Offer = {
   detailTitle: string;
   detailLead: string;
   checks: readonly { term: string; text: string }[];
-  links: readonly { href: string; label: string }[];
+  /** `id` is the name the click is counted under. */
+  links: readonly { id: string; href: string; label: string }[];
   note?: string;
 };
 
@@ -41,8 +42,12 @@ export const OFFERS: readonly Offer[] = [
       },
     ],
     links: [
-      { href: "https://geld-fuer-eauto.de/", label: "Weiter zu Geld für eAuto (180\u00a0€ fest)" },
-      { href: "https://www.verivox.de/elektromobilitaet/thg-quote/", label: "Weiter zum Vergleich bei Verivox" },
+      { id: "geldfuereauto", href: "https://geld-fuer-eauto.de/", label: "Weiter zu Geld für eAuto (180\u00a0€ fest)" },
+      {
+        id: "verivox_thg",
+        href: "https://www.verivox.de/elektromobilitaet/thg-quote/",
+        label: "Weiter zum Vergleich bei Verivox",
+      },
     ],
     note: "Geld für eAuto zahlt nicht die höchste Prämie, meldet Ihr Auto dafür nur für 2027 an.",
   },
@@ -66,6 +71,7 @@ export const OFFERS: readonly Offer[] = [
     ],
     links: [
       {
+        id: "bund",
         href: "https://foerderzentrale.gov.de/foerderung-finden/a7218433-83c6-49d3-93e0-5ed0f1862891",
         label: "Weiter zur Förderzentrale des Bundes",
       },
@@ -88,9 +94,12 @@ export const OFFERS: readonly Offer[] = [
       { term: "Laufzeit:", text: "Wie lange sind Sie gebunden, und wie lange gilt der Preis?" },
       { term: "Bonus:", text: "Rechnen Sie einmal ohne Neukundenbonus. Das ist der Preis ab dem zweiten Jahr." },
     ],
-    links: [{ href: "https://www.verivox.de/strom/autostrom/", label: "Weiter zum Vergleich bei Verivox" }],
+    links: [
+      {
+        id: "verivox_strom",
+        href: "https://www.verivox.de/strom/autostrom/",
+        label: "Weiter zum Vergleich bei Verivox",
+      },
+    ],
   },
 ];
-
-/** Every name zaehler.php may count; its own list has to match. */
-export const COUNTED_PAGES = ["geld", ...OFFERS.map((o) => o.id)];

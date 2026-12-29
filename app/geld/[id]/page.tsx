@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CountedLink } from "@/components/CountedLink";
+import { QuickQuestion } from "@/components/QuickQuestion";
 import { ViewCount } from "@/components/ViewCount";
 import { OFFER_PAGE, fillCopy } from "@/lib/copy";
 import { OFFERS, OFFER_AS_OF } from "@/lib/offers";
@@ -52,22 +54,23 @@ export default async function OfferPage({ params }: Props) {
       </ul>
       <div className="mt-8 flex flex-wrap gap-3">
         {offer.links.map((link, i) => (
-          <a
-            key={link.href}
+          <CountedLink
+            key={link.id}
             href={link.href}
-            rel="nofollow noopener noreferrer"
+            event={`klick_anbieter_${link.id}`}
             className={`inline-flex min-h-12 items-center rounded-full border-2 px-6 py-2 font-semibold ${i === 0 ? FIRST : OTHER}`}
           >
             {link.label}
-          </a>
+          </CountedLink>
         ))}
       </div>
       {offer.note ? <p className="mt-4 text-ink">{offer.note}</p> : null}
+      {offer.id === "thg" ? <QuickQuestion id="thg" /> : null}
       <p className="mt-8 text-sm text-muted">
         {OFFER_PAGE.leaving} {OFFER_PAGE.unpaid}
       </p>
       <p className="mt-2 text-sm text-muted">{fillCopy(OFFER_PAGE.asOf, { date: isoToDe(OFFER_AS_OF) })}</p>
-      <ViewCount page={offer.id} />
+      <ViewCount event={offer.id} />
     </article>
   );
 }

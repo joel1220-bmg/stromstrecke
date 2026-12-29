@@ -536,12 +536,22 @@ export const OFFER_PAGE = {
   asOf: "Beträge und Bedingungen Stand {date}. Sie ändern sich oft. Es gilt, was der Anbieter Ihnen im Antrag nennt.",
   back: "Zurück zur Übersicht",
   leaving: "Sie verlassen damit Stromstrecke.",
-  teaserHeading: "Fahren Sie schon elektrisch?",
-  teaserText:
-    "Dann können Sie sich jedes Jahr die THG-Prämie holen. Für 2027 gibt es derzeit fest bis etwa 230\u00a0€.",
+  /** Two wordings of the same box, compared by clicks. See teaserVariant. */
+  teaser: {
+    A: {
+      heading: "Fahren Sie schon elektrisch?",
+      text: "Dann können Sie sich jedes Jahr die THG-Prämie holen. Für 2027 gibt es derzeit fest bis etwa 230\u00a0€.",
+    },
+    B: {
+      heading: "Bis etwa 230\u00a0€ im Jahr für Ihr E-Auto",
+      text: "So viel zahlen Anbieter derzeit fest für die THG-Prämie 2027. Sie steht jedem Halter eines reinen E-Autos zu.",
+    },
+  },
   teaserButton: "THG-Prämie ansehen",
   teaserElse: "Noch nicht?",
   teaserElseLink: "Bis zu 6.000\u00a0€ Zuschuss beim Neukauf",
+  questionHint: "Freiwillig und anonym. Ein Klick genügt.",
+  questionThanks: "Danke für Ihre Antwort.",
 } as const;
 
 /** Fill {placeholders} in an AUTO_PAGE string. Unknown keys stay visible. */

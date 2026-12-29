@@ -78,17 +78,30 @@ export default function DatenschutzPage() {
         Stromstrecke liest diese Cookies nicht und nutzt sie weder für Werbung noch für Tracking.
       </p>
 
-      <h2 className="serif mt-8 text-xl text-gold">Links zu anderen Anbietern</h2>
+      <h2 className="serif mt-8 text-xl text-gold">Anonyme Zählung</h2>
       <p className="mt-2 text-paper">
-        Unter „Geld fürs E-Auto“ verlinken wir auf Angebote anderer Anbieter. Auf diesen Seiten zählen
-        wir, wie oft sie am Tag aufgerufen werden. Dafür lädt die Seite ein unsichtbares Bild von
-        unserem eigenen Webspace. Gespeichert werden nur das Datum, der Name der Seite und die Anzahl
-        der Aufrufe, keine IP-Adresse und keine Kennung. Wir setzen dafür keine Cookies und können
-        einzelne Personen nicht wiedererkennen. So sehen wir, welche Themen gefragt sind (Art. 6 Abs. 1
-        lit. f DSGVO).
+        Wir zählen, wie oft die Startseite, die Auto-Seiten und die Seiten unter „Geld fürs E-Auto“
+        aufgerufen werden, wie oft jemand dort auf unsere Hinweise oder auf Links zu Anbietern klickt
+        und was auf unsere freiwilligen Fragen geantwortet wird. Dafür lädt die Seite ein unsichtbares
+        Bild von unserem eigenen Webspace. Bei einem Klick schickt sie eine kurze Meldung dorthin.
       </p>
       <p className="mt-2 text-paper">
-        Erst wenn Sie auf den Link zu einem Anbieter klicken, rufen Sie dessen Seite auf. Dort gilt
+        Gespeichert werden nur Summen: je Tag die Anzahl, je Monat zusätzlich getrennt nach Handy oder
+        Computer, Automodell, Textfassung des Hinweises und nach dem Kanal, wenn Sie über einen von
+        uns gekennzeichneten Link kommen. Ob Handy oder Computer, liest unser Webspace aus der
+        Browserangabe, die bei jedem Aufruf mitkommt. Die Angabe selbst speichert der Zähler nicht,
+        ebenso wenig IP-Adresse, Uhrzeit oder eine Kennung. Er setzt keine Cookies, speichert nichts
+        auf Ihrem Gerät und kann Sie nicht wiedererkennen. Die Zahlen gehen nicht an andere Dienste.
+      </p>
+      <p className="mt-2 text-paper">
+        So sehen wir, welche Themen gefragt sind, und können die Seite verbessern (Art. 6 Abs. 1 lit. f
+        DSGVO). Wenn Ihr Browser „Do Not Track“ oder „Global Privacy Control“ sendet, zählen wir Sie
+        nicht mit.
+      </p>
+
+      <h2 className="serif mt-8 text-xl text-gold">Links zu anderen Anbietern</h2>
+      <p className="mt-2 text-paper">
+        Unter „Geld fürs E-Auto“ verlinken wir auf Angebote anderer Anbieter. Erst wenn Sie auf den Link zu einem Anbieter klicken, rufen Sie dessen Seite auf. Dort gilt
         die Datenschutzerklärung des Anbieters.
       </p>
 

@@ -5,7 +5,10 @@ import climateJson from "@/data/climate-months.de.json";
 import { formatDeSpan, formatDeUnit } from "@/components/ui/Num";
 import { JsonLd } from "@/components/JsonLd";
 import { OfferTeaser } from "@/components/OfferTeaser";
+import { QuickQuestion } from "@/components/QuickQuestion";
+import { ViewCount } from "@/components/ViewCount";
 import { AUTO_MONTHS, AUTO_ROUTE_ID, autoPageData, carById, comparableCars } from "@/lib/autopage";
+import { teaserVariant } from "@/lib/count";
 import { AUTO_PAGE, BODY_CHIP, COPY, MONTH_LABEL, fillCopy } from "@/lib/copy";
 import { breadcrumbs, isoToDe, pageMeta, withSuffix } from "@/lib/seo";
 import { catalogAsOf, getCars, getRoute } from "@/lib/engine/evaluate";
@@ -172,7 +175,7 @@ export default async function AutoPage({ params }: { params: Promise<{ id: strin
         </ul>
       </section>
 
-      <OfferTeaser />
+      <OfferTeaser car={car.id} />
 
       <section className="mt-10">
         <h2 className="serif text-2xl text-paper">{AUTO_PAGE.similarHeading}</h2>
@@ -223,10 +226,13 @@ export default async function AutoPage({ params }: { params: Promise<{ id: strin
         <p className="text-sm text-muted">{AUTO_PAGE.ctaHint}</p>
       </div>
 
+      <QuickQuestion id="eauto" />
+
       <p className="mt-10 text-sm text-muted">
         {fillCopy(AUTO_PAGE.listPrice, { price: formatDeUnit(car.listEur, "€") })}.{" "}
         {fillCopy(COPY.carDataNote, { asOf: isoToDe(asOf ?? car.asOf) })} {COPY.carDataReport}
       </p>
+      <ViewCount event="auto" car={car.id} variant={teaserVariant(car.id)} />
     </article>
   );
 }

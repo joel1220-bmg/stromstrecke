@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChargingScene } from "@/components/showroom/ChargingScene";
 import { JsonLd } from "@/components/JsonLd";
+import { ViewCount } from "@/components/ViewCount";
 import { AUTO_PAGE, COPY, LANDING_TILES } from "@/lib/copy";
 import { BASE_URL, SITE } from "@/lib/seo";
 
@@ -28,6 +29,7 @@ function CtaBlock({ className = "" }: { className?: string }) {
 export default function HomePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 pb-24 pt-10 sm:px-6 sm:pt-14">
+      <ViewCount event="start" />
       <JsonLd
         data={{
           "@context": "https://schema.org",
