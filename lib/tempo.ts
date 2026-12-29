@@ -1,10 +1,10 @@
 import climateJson from "@/data/climate-months.de.json";
-import { AUTO_MONTHS, AUTO_ROUTE_ID } from "@/lib/autopage";
+import { AUTO_MONTHS, AUTO_ROUTE_ID, autoPageData } from "@/lib/autopage";
 import { getCars, getRoute } from "@/lib/engine/evaluate";
 import { formatCarName } from "@/lib/engine/labels";
 import { computeRange, computeTripPlan, outdoorForMonth } from "@/lib/engine/range";
 import { emptyDraft } from "@/lib/engine/types";
-import type { Car, MinSpan, SpeedKph } from "@/lib/engine/types";
+import type { Car, MinSpan, RangeSpan, SpeedKph } from "@/lib/engine/types";
 
 /*
  * 110 or 130 km/h on the long route in January, for every car: data for /tempo/
@@ -20,6 +20,20 @@ export const EVEN_MIN = 15;
 
 /** Cannot reach 130 km/h, according to the manufacturer. */
 const TOO_SLOW = ["dacia-spring"];
+
+function fastCars(): Car[] {
+  return getCars().filter((car) => !TOO_SLOW.includes(car.id));
+}
+
+/** Every car that can drive 130 km/h by its January span at 130 km/h (middle), the longest first. */
+export function winterRanking(): { car: Car; slow: RangeSpan; fast: RangeSpan }[] {
+  return fastCars()
+    .map((car) => {
+      const { cells } = autoPageData(car);
+      return { car, slow: cells[0].range, fast: cells[1].range };
+    })
+    .sort((a, b) => b.fast.midKm - a.fast.midKm);
+}
 
 export interface TempoCar {
   id: string;
@@ -65,8 +79,7 @@ export function tempoVerdict(slow: MinSpan, fast: MinSpan): TempoCar["verdict"] 
 
 /** Every car that can drive 130 km/h, the largest advantage for 110 first. */
 export function tempoCars(): TempoCar[] {
-  return getCars()
-    .filter((car) => !TOO_SLOW.includes(car.id))
+  return fastCars()
     .map((car) => {
       const slow = trip(car, 110);
       const fast = trip(car, 130);

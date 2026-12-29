@@ -33,6 +33,16 @@ describe("car pages", () => {
   });
 });
 
+describe("winter ranking", () => {
+  it("lists every car that can drive 130 km/h once, the longest range first", async () => {
+    const { winterRanking } = await import("@/lib/tempo");
+    const list = winterRanking();
+    expect(new Set(list.map((r) => r.car.id)).size).toBe(getCars().length - 1);
+    expect(list.map((r) => r.car.id)).not.toContain("dacia-spring");
+    for (let i = 1; i < list.length; i++) expect(list[i - 1].fast.midKm).toBeGreaterThanOrEqual(list[i].fast.midKm);
+  });
+});
+
 describe("calculator pages", () => {
   it("offers three other cars, never the car itself, same body first", async () => {
     const { comparableCars } = await import("@/lib/autopage");
@@ -59,7 +69,13 @@ describe("calculator pages", () => {
 describe("search snippets", () => {
   it("titles never exceed 60 signs with the suffix, descriptions stay under 160", async () => {
     const { AUTO_PAGE, fillCopy } = await import("@/lib/copy");
-    const { withSuffix } = await import("@/lib/seo");
+    const { fittingTitle, withSuffix } = await import("@/lib/seo");
+    for (const car of getCars()) {
+      /* A name this long does not fit with any addition. */
+      if (`${car.brand} ${car.model}`.length > 38) continue;
+      const fill = (t: string) => fillCopy(t, { car: `${car.brand} ${car.model}` });
+      expect(fittingTitle(fill(AUTO_PAGE.metaTitle), fill(AUTO_PAGE.metaTitleShort)).length).toBeLessThanOrEqual(60);
+    }
     for (const car of getCars()) {
       const name = `${car.brand} ${car.model}`;
       for (const t of [AUTO_PAGE.metaTitle, AUTO_PAGE.calcMetaTitle]) {

@@ -97,6 +97,11 @@ export function autoPageData(car: Car): AutoPageData {
   return { car, startSoc, persons, cells, trips };
 }
 
+/** The other catalogue cars of the same brand. */
+export function sameBrand(car: Car): Car[] {
+  return getCars().filter((c) => c.brand === car.brand && c.id !== car.id);
+}
+
 /** Cars grouped by brand, brands and models in alphabetical order. */
 export function carsByBrand(): { brand: string; cars: Car[] }[] {
   const map = new Map<string, Car[]>();

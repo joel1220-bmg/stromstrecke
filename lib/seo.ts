@@ -16,6 +16,11 @@ export function withSuffix(title: string): string {
   return full.length <= TITLE_MAX ? full : title;
 }
 
+/** The first title that fits the search results; the last one if none does. */
+export function fittingTitle(...titles: string[]): string {
+  return withSuffix(titles.find((t) => t.length <= TITLE_MAX) ?? titles[titles.length - 1]);
+}
+
 export function pageMeta({
   title,
   description,

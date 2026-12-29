@@ -467,10 +467,13 @@ export const AUTO_PAGE = {
   overviewColWinter: "{month}, {speed}",
   overviewCalc: "Rechner",
   metaTitle: "{car}: Autobahn-Reichweite im Winter und Sommer",
-  metaDescription:
-    "Wie weit kommt der {car} auf der Autobahn? Reichweite im Januar und Juli bei 110 und 130 km/h als Spanne, dazu Ladestopps auf {route}.",
+  /* For long names: search results cut titles at about 60 signs. */
+  metaTitleShort: "{car}: Autobahn-Reichweite",
+  metaDescription: "{car} auf der Autobahn bei 110 km/h: {winter} im Januar, {summer} im Juli. Dazu Ladestopps und Fahrzeit auf langer Strecke.",
   metaDescriptionTempo:
-    "Wie weit kommt der {car} auf der Autobahn? Reichweite im Januar und Juli als Spanne und ob Sie mit 110 oder 130 km/h früher ankommen.",
+    "{car} auf der Autobahn bei 130 km/h: {winter} im Januar, {summer} im Juli. Und sind Sie mit 110 oder 130 früher da?",
+  answer: "Mit vollem Akku kommen Sie im Januar bei 130 km/h etwa {winter} weit, im Juli etwa {summer}.",
+  brandHeading: "Weitere Autos von {brand}",
   h1: "{car}: Wie weit kommen Sie wirklich?",
   lead:
     "Der Prüfstand nennt {wltp}. Auf der Autobahn hängt die Reichweite vor allem an Tempo und Jahreszeit: bei 130 km/h und im Winter bleibt deutlich weniger. Hier steht, womit Sie rechnen sollten.",
@@ -552,6 +555,8 @@ export const TEMPO_PAGE = {
   },
   overviewHint: "Lohnt sich schneller fahren?",
   overviewLink: "110 oder 130: alle Autos vergleichen",
+  summary:
+    "Auf der Fahrt von Hamburg nach München im Januar sind von {n} E-Autos {fast} mit 130 km/h früher da und {slow} mit 110 km/h. Bei {even} macht es kaum einen Unterschied.",
 } as const;
 
 /*
@@ -593,10 +598,25 @@ export const OFFER_PAGE = {
 
 /** Fill {placeholders} in an AUTO_PAGE string. Unknown keys stay visible. */
 /* Descriptions for pages that had only the landing text. Added 11.11.2026. */
+export const WINTER_PAGE = {
+  nav: "Reichweite im Winter",
+  metaTitle: "E-Auto-Reichweite im Winter: Autobahn bei 130 km/h",
+  metaDescription:
+    "Wie weit kommen E-Autos im Winter auf der Autobahn? {n} Modelle bei 110 und 130 km/h im Januar, sortiert nach Reichweite, jede Zahl als Spanne.",
+  h1: "E-Auto-Reichweite im Winter auf der Autobahn",
+  lead: "Von {n} E-Autos kommt im Januar bei 130 km/h der {best} am weitesten: {bestKm}. Am wenigsten weit kommt der {last}: {lastKm}. Gerechnet mit vollem Akku bis fast leer.",
+  whyHeading: "Warum es im Winter weniger wird",
+  why: "Die Heizung braucht Strom aus demselben Akku, der auch das Auto antreibt. Kalte Luft bremst stärker als warme. Und je schneller Sie fahren, desto mehr kostet der Luftwiderstand.",
+  tempoHint: "Langsamer fahren bringt mehr Reichweite. Ob Sie damit auch früher ankommen, hängt vom Auto ab.",
+  tempoLink: "110 oder 130 vergleichen",
+  listHeading: "Alle Autos, die größte Reichweite zuerst",
+  note: "Berechnet, nicht gemessen: deutsches Monatsmittel für Januar, voller Akku am Start, 2 Personen an Bord. Sortiert nach der Mitte der Spanne bei 130 km/h. Autos mit fast gleicher Spanne liegen praktisch gleichauf.",
+  link: "Welche E-Autos im Winter am weitesten kommen",
+} as const;
 export const SEO_PAGE = {
   homeDescription:
     "Wie weit kommt ein E-Auto auf der Autobahn wirklich, und sind Sie mit 110 oder 130 km/h früher da? Ehrlich gerechnet für 106 Modelle, im Sommer und im Winter.",
-  homeTitle: "Stromstrecke · Ehrliche Autobahn-Reichweite für E-Autos",
+  homeTitle: "E-Auto auf der Autobahn: ehrliche Reichweite · Stromstrecke",
   beraterTitle: "E-Auto-Berater: passende Neuwagen mit ehrlicher Reichweite",
   beraterDescription:
     "Wenige Fragen zu Alltag, Laden und Platz, dann passende E-Autos mit Autobahn-Reichweite als Spanne. Kein Verkauf, keine Zusage.",

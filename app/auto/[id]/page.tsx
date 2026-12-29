@@ -8,12 +8,13 @@ import { OfferTeaser } from "@/components/OfferTeaser";
 import { QuickQuestion } from "@/components/QuickQuestion";
 import { TempoTimes } from "@/components/TempoTimes";
 import { ViewCount } from "@/components/ViewCount";
-import { AUTO_MONTHS, AUTO_ROUTE_ID, autoPageData, carById, comparableCars } from "@/lib/autopage";
+import { AUTO_MONTHS, autoPageData, carById, comparableCars, sameBrand } from "@/lib/autopage";
 import { teaserVariant } from "@/lib/count";
-import { AUTO_PAGE, BODY_CHIP, COPY, MONTH_LABEL, TEMPO_PAGE, fillCopy } from "@/lib/copy";
-import { breadcrumbs, isoToDe, pageMeta, withSuffix } from "@/lib/seo";
-import { catalogAsOf, getCars, getRoute } from "@/lib/engine/evaluate";
+import { AUTO_PAGE, BODY_CHIP, COPY, MONTH_LABEL, TEMPO_PAGE, WINTER_PAGE, fillCopy } from "@/lib/copy";
+import { breadcrumbs, fittingTitle, isoToDe, pageMeta } from "@/lib/seo";
+import { catalogAsOf, getCars } from "@/lib/engine/evaluate";
 import { formatCarName } from "@/lib/engine/labels";
+import type { Car } from "@/lib/engine/types";
 import { tempoCars } from "@/lib/tempo";
 
 /* One page per catalogue car, written out at build time (static export). An
@@ -34,6 +35,15 @@ function hm(min: number): string {
   return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")} h`;
 }
 
+/** January and July, for the search snippet and the first answer: at 130 km/h where the car can. */
+function spans(car: Car) {
+  const speedKph = tempoById.has(car.id) ? 130 : 110;
+  const [winter, summer] = autoPageData(car)
+    .cells.filter((c) => c.speedKph === speedKph)
+    .map((c) => formatDeSpan(c.range.lowKm, c.range.highKm, { unit: "km" }));
+  return { winter, summer };
+}
+
 /** Typographic minus, as the rest of the site prints temperatures. */
 function celsius(c: number): string {
   return `${c.toLocaleString("de-DE").replace("-", "\u2212")}\u00a0°C`;
@@ -52,10 +62,10 @@ export async function generateMetadata({
   const car = carById(id);
   if (!car) return {};
   const name = formatCarName(car);
-  const title = withSuffix(fillCopy(AUTO_PAGE.metaTitle, { car: name }));
+  const title = fittingTitle(fillCopy(AUTO_PAGE.metaTitle, { car: name }), fillCopy(AUTO_PAGE.metaTitleShort, { car: name }));
   const description = fillCopy(tempoById.has(car.id) ? AUTO_PAGE.metaDescriptionTempo : AUTO_PAGE.metaDescription, {
     car: name,
-    route: getRoute(AUTO_ROUTE_ID)?.name ?? "",
+    ...spans(car),
   });
   return pageMeta({ title, description, path: `/auto/${car.id}/` });
 }
@@ -72,6 +82,7 @@ export default async function AutoPage({ params }: { params: Promise<{ id: strin
   /* January at 130 km/h: the case beginners worry about, used for the facts,
      the comparison and the ranking below. */
   const hard = data.cells[1];
+  const siblings = sameBrand(car);
   const similar = comparableCars(car, 3).map((c) => ({ car: c, range: autoPageData(c).cells[1].range }));
   const group = [{ car, range: hard.range }, ...similar];
   const byMid = [...group].sort((a, b) => b.range.midKm - a.range.midKm);
@@ -97,6 +108,7 @@ export default async function AutoPage({ params }: { params: Promise<{ id: strin
       <p className="mt-4 text-lg leading-relaxed text-ink">
         {fillCopy(AUTO_PAGE.lead, { wltp: formatDeUnit(car.wltpKm, "km") })}
       </p>
+      {tempo ? <p className="mt-3 text-lg leading-relaxed text-ink">{fillCopy(AUTO_PAGE.answer, spans(car))}</p> : null}
       <p className="mt-2 text-sm text-muted">{COPY.wltpAlways}</p>
 
       <section className="mt-10">
@@ -224,6 +236,23 @@ export default async function AutoPage({ params }: { params: Promise<{ id: strin
             worst: formatCarName(byMid[byMid.length - 1].car),
           })}
         </p>
+        <Link href="/winter/" className="mt-2 inline-flex min-h-11 items-center text-accent hover:underline">
+          {WINTER_PAGE.link}
+        </Link>
+        {siblings.length > 0 ? (
+          <>
+            <h3 className="serif mt-6 text-xl text-paper">{fillCopy(AUTO_PAGE.brandHeading, { brand: car.brand })}</h3>
+            <ul className="mt-2 flex flex-wrap gap-x-5">
+              {siblings.map((c) => (
+                <li key={c.id}>
+                  <Link href={`/auto/${c.id}/`} className="inline-flex min-h-11 items-center text-accent hover:underline">
+                    {c.model}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
       </section>
 
       <p className="mt-8 text-sm italic text-muted">

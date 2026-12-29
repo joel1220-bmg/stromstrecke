@@ -4,7 +4,7 @@ import { ChargingScene } from "@/components/showroom/ChargingScene";
 import { JsonLd } from "@/components/JsonLd";
 import { TempoPicker } from "@/components/TempoPicker";
 import { ViewCount } from "@/components/ViewCount";
-import { AUTO_PAGE, COPY, LANDING_TILES, TEMPO_PAGE } from "@/lib/copy";
+import { AUTO_PAGE, COPY, LANDING_TILES, TEMPO_PAGE, WINTER_PAGE } from "@/lib/copy";
 import { BASE_URL, SITE } from "@/lib/seo";
 import { tempoCars } from "@/lib/tempo";
 
@@ -97,6 +97,9 @@ export default function HomePage() {
           {AUTO_PAGE.allCars}
         </Link>
         <p className="mt-2 text-sm leading-relaxed text-muted">{AUTO_PAGE.overviewLead}</p>
+        <Link href="/winter/" className="mt-3 inline-flex min-h-11 items-center text-accent hover:underline">
+          {WINTER_PAGE.link}
+        </Link>
       </section>
 
       <p className="mt-10 max-w-3xl text-xs leading-relaxed text-muted">{COPY.wltpAlways}</p>

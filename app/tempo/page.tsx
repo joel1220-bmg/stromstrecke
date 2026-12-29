@@ -3,11 +3,12 @@ import { JsonLd } from "@/components/JsonLd";
 import { TempoPicker } from "@/components/TempoPicker";
 import { ViewCount } from "@/components/ViewCount";
 import { formatDeUnit } from "@/components/ui/Num";
-import { TEMPO_PAGE, fillCopy } from "@/lib/copy";
+import { TEMPO_PAGE, WINTER_PAGE, fillCopy } from "@/lib/copy";
 import { breadcrumbs, pageMeta } from "@/lib/seo";
 import { EVEN_MIN, TEMPO_PERSONS, tempoCars, tempoRoute } from "@/lib/tempo";
 
 const cars = tempoCars();
+const count = (verdict: string) => String(cars.filter((car) => car.verdict === verdict).length);
 
 export const metadata = pageMeta({
   title: TEMPO_PAGE.metaTitle,
@@ -26,6 +27,9 @@ export default function TempoPage() {
       />
       <h1 className="serif text-3xl text-paper sm:text-4xl">{TEMPO_PAGE.h1}</h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink">{TEMPO_PAGE.lead}</p>
+      <p className="mt-3 max-w-2xl leading-relaxed text-ink">
+        {fillCopy(TEMPO_PAGE.summary, { n: String(cars.length), fast: count("fast"), slow: count("slow"), even: count("even") })}
+      </p>
       <TempoPicker cars={cars} />
       <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted">
         {fillCopy(TEMPO_PAGE.note, {
@@ -53,6 +57,9 @@ export default function TempoPage() {
         ))}
       </ul>
       <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted">{TEMPO_PAGE.missing}</p>
+      <Link href="/winter/" className="mt-3 inline-flex min-h-11 items-center text-accent hover:underline">
+        {WINTER_PAGE.link}
+      </Link>
       <ViewCount event="tempo" />
     </div>
   );
