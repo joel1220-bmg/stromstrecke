@@ -6,7 +6,7 @@ export function SiteFooter() {
     <footer className="no-print mt-auto border-t border-line bg-surface">
       <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>{COPY.notCertified}</p>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-x-4">
           <Link href="/geld/" className="inline-flex min-h-11 items-center hover:text-accent">
             {OFFER_PAGE.link}
           </Link>

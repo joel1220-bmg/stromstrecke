@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { TEMPO_PAGE, fillCopy } from "@/lib/copy";
+import { TempoTimes } from "@/components/TempoTimes";
+import { TEMPO_PAGE } from "@/lib/copy";
 import type { TempoCar } from "@/lib/tempo";
 
 const LINK = "inline-flex min-h-11 items-center text-accent hover:underline";
@@ -31,25 +32,7 @@ export function TempoPicker({ cars }: { cars: TempoCar[] }) {
       <div aria-live="polite">
         {car && (
           <div className="mt-5">
-            <p className="serif text-xl text-accent">
-              {fillCopy(TEMPO_PAGE[car.verdict], { min: String(car.minutes) })}
-            </p>
-            <dl className="mt-3 grid max-w-md grid-cols-2 gap-3">
-              {(
-                [
-                  ["110 km/h", car.slow],
-                  ["130 km/h", car.fast],
-                ] as const
-              ).map(([speed, trip]) => (
-                <div key={speed} className="rounded-xl bg-sunken p-4">
-                  <dt className="text-sm text-muted">{speed}</dt>
-                  <dd className="tnum mt-1 text-lg text-ink">{trip.time}</dd>
-                  <dd className="tnum text-sm text-muted">
-                    {trip.stops} {TEMPO_PAGE.stops}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <TempoTimes car={car} />
             <p className="mt-3 flex flex-wrap gap-x-6">
               <Link href={`/auto/${car.id}/`} className={LINK}>
                 {TEMPO_PAGE.more}

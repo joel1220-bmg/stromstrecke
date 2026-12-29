@@ -16,7 +16,7 @@
  */
 
 /* Same lists as in lib/count.ts, checked by lib/count.test.ts. */
-$views = ['start', 'auto', 'geld', 'thg', 'foerderung', 'autostrom'];
+$views = ['start', 'tempo', 'auto', 'geld', 'thg', 'foerderung', 'autostrom'];
 $clicks = [
     'klick_box_thg', 'klick_box_foerderung',
     'klick_geld_thg', 'klick_geld_foerderung', 'klick_geld_autostrom',

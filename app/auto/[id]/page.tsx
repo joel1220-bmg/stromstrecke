@@ -6,13 +6,15 @@ import { formatDeSpan, formatDeUnit } from "@/components/ui/Num";
 import { JsonLd } from "@/components/JsonLd";
 import { OfferTeaser } from "@/components/OfferTeaser";
 import { QuickQuestion } from "@/components/QuickQuestion";
+import { TempoTimes } from "@/components/TempoTimes";
 import { ViewCount } from "@/components/ViewCount";
 import { AUTO_MONTHS, AUTO_ROUTE_ID, autoPageData, carById, comparableCars } from "@/lib/autopage";
 import { teaserVariant } from "@/lib/count";
-import { AUTO_PAGE, BODY_CHIP, COPY, MONTH_LABEL, fillCopy } from "@/lib/copy";
+import { AUTO_PAGE, BODY_CHIP, COPY, MONTH_LABEL, TEMPO_PAGE, fillCopy } from "@/lib/copy";
 import { breadcrumbs, isoToDe, pageMeta, withSuffix } from "@/lib/seo";
 import { catalogAsOf, getCars, getRoute } from "@/lib/engine/evaluate";
 import { formatCarName } from "@/lib/engine/labels";
+import { tempoCars } from "@/lib/tempo";
 
 /* One page per catalogue car, written out at build time (static export). An
    id that is not in the catalogue is a 404, never a page built on the fly. */
@@ -21,6 +23,9 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return getCars().map((car) => ({ id: car.id }));
 }
+
+/* No entry for a car that cannot reach 130 km/h; its page leaves the section out. */
+const tempoById = new Map(tempoCars().map((entry) => [entry.id, entry]));
 
 const climate = climateJson as { months: Record<string, number> };
 
@@ -48,7 +53,7 @@ export async function generateMetadata({
   if (!car) return {};
   const name = formatCarName(car);
   const title = withSuffix(fillCopy(AUTO_PAGE.metaTitle, { car: name }));
-  const description = fillCopy(AUTO_PAGE.metaDescription, {
+  const description = fillCopy(tempoById.has(car.id) ? AUTO_PAGE.metaDescriptionTempo : AUTO_PAGE.metaDescription, {
     car: name,
     route: getRoute(AUTO_ROUTE_ID)?.name ?? "",
   });
@@ -60,6 +65,7 @@ export default async function AutoPage({ params }: { params: Promise<{ id: strin
   const car = carById(id);
   if (!car) notFound();
   const data = autoPageData(car);
+  const tempo = tempoById.get(car.id);
   const name = formatCarName(car);
   const asOf = catalogAsOf();
   const speed = (s: number) => formatDeUnit(s, "km/h");
@@ -157,6 +163,18 @@ export default async function AutoPage({ params }: { params: Promise<{ id: strin
           ))}
         </ul>
       </section>
+
+      {tempo ? (
+        <section className="mt-10">
+          <h2 className="serif text-2xl text-paper">{fillCopy(TEMPO_PAGE.carHeading, { car: name })}</h2>
+          <p className="mb-5 mt-2 text-muted">{fillCopy(TEMPO_PAGE.carBasis, { route: data.trips[0].routeName })}</p>
+          <TempoTimes car={tempo} />
+          <p className="mt-3 text-ink">{TEMPO_PAGE.carWhy[tempo.verdict]}</p>
+          <Link href="/tempo/" className="mt-2 inline-flex min-h-11 items-center text-accent hover:underline">
+            {TEMPO_PAGE.homeLink}
+          </Link>
+        </section>
+      ) : null}
 
       <section className="mt-10">
         <h2 className="serif text-2xl text-paper">{AUTO_PAGE.factsHeading}</h2>

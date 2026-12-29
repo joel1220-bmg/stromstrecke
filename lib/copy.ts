@@ -469,6 +469,8 @@ export const AUTO_PAGE = {
   metaTitle: "{car}: Autobahn-Reichweite im Winter und Sommer",
   metaDescription:
     "Wie weit kommt der {car} auf der Autobahn? Reichweite im Januar und Juli bei 110 und 130 km/h als Spanne, dazu Ladestopps auf {route}.",
+  metaDescriptionTempo:
+    "Wie weit kommt der {car} auf der Autobahn? Reichweite im Januar und Juli als Spanne und ob Sie mit 110 oder 130 km/h früher ankommen.",
   h1: "{car}: Wie weit kommen Sie wirklich?",
   lead:
     "Der Prüfstand nennt {wltp}. Auf der Autobahn hängt die Reichweite vor allem an Tempo und Jahreszeit: bei 130 km/h und im Winter bleibt deutlich weniger. Hier steht, womit Sie rechnen sollten.",
@@ -539,6 +541,17 @@ export const TEMPO_PAGE = {
   homeHeading: "110 oder 130: Womit kommt Ihr Auto früher an?",
   homeBody: "Auto auswählen und die Fahrt von Hamburg nach München im Januar vergleichen.",
   homeLink: "Alle Autos vergleichen",
+  nav: "110 oder 130",
+  /* On each car page, below the long trip. */
+  carHeading: "110 oder 130 km/h mit dem {car}?",
+  carBasis: "{route} im Januar, voller Akku am Start. Jede Zeit ist eine Spanne mit Laden.",
+  carWhy: {
+    slow: "Bei 130 km/h kostet das Laden mehr Zeit, als das schnellere Fahren bringt.",
+    fast: "Das schnellere Fahren spart mehr Zeit, als das längere Laden kostet.",
+    even: "Was Sie bei 130 km/h schneller fahren, geht beim Laden zum großen Teil wieder verloren.",
+  },
+  overviewHint: "Lohnt sich schneller fahren?",
+  overviewLink: "110 oder 130: alle Autos vergleichen",
 } as const;
 
 /*
@@ -581,6 +594,8 @@ export const OFFER_PAGE = {
 /** Fill {placeholders} in an AUTO_PAGE string. Unknown keys stay visible. */
 /* Descriptions for pages that had only the landing text. Added 11.11.2026. */
 export const SEO_PAGE = {
+  homeDescription:
+    "Wie weit kommt ein E-Auto auf der Autobahn wirklich, und sind Sie mit 110 oder 130 km/h früher da? Ehrlich gerechnet für 106 Modelle, im Sommer und im Winter.",
   homeTitle: "Stromstrecke · Ehrliche Autobahn-Reichweite für E-Autos",
   beraterTitle: "E-Auto-Berater: passende Neuwagen mit ehrlicher Reichweite",
   beraterDescription:

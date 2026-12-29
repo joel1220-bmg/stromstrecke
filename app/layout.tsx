@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { COPY } from "@/lib/copy";
 import "./globals.css";
 import { SEO_PAGE } from "@/lib/copy";
 
@@ -33,19 +32,19 @@ const URL_BASE = "https://stromstrecke.de";
 export const metadata: Metadata = {
   metadataBase: new URL(URL_BASE),
   title: TITLE,
-  description: COPY.underCta,
+  description: SEO_PAGE.homeDescription,
   openGraph: {
     type: "website",
     locale: "de_DE",
     siteName: "Stromstrecke",
     title: TITLE,
-    description: COPY.underCta,
+    description: SEO_PAGE.homeDescription,
     images: [{ url: "/og.png", width: 1200, height: 630, alt: TITLE }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
-    description: COPY.underCta,
+    description: SEO_PAGE.homeDescription,
     images: ["/og.png"],
   },
 };

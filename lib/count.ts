@@ -5,7 +5,7 @@ import { OFFERS } from "./offers";
  * pixel in ViewCount, everything else a POST by sendCount after a click. No
  * cookie, no storage, no identifier: see /datenschutz/.
  */
-export const VIEWS = ["start", "auto", "geld", ...OFFERS.map((o) => o.id)];
+export const VIEWS = ["start", "tempo", "auto", "geld", ...OFFERS.map((o) => o.id)];
 
 export const CLICKS = [
   "klick_box_thg",

@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { TempoPicker } from "@/components/TempoPicker";
+import { ViewCount } from "@/components/ViewCount";
 import { formatDeUnit } from "@/components/ui/Num";
 import { TEMPO_PAGE, fillCopy } from "@/lib/copy";
-import { pageMeta } from "@/lib/seo";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
 import { EVEN_MIN, TEMPO_PERSONS, tempoCars, tempoRoute } from "@/lib/tempo";
 
 const cars = tempoCars();
@@ -16,6 +18,12 @@ export const metadata = pageMeta({
 export default function TempoPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 pb-20 pt-8 sm:pt-12">
+      <JsonLd
+        data={breadcrumbs([
+          { name: "Stromstrecke", path: "/" },
+          { name: TEMPO_PAGE.nav, path: "/tempo/" },
+        ])}
+      />
       <h1 className="serif text-3xl text-paper sm:text-4xl">{TEMPO_PAGE.h1}</h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink">{TEMPO_PAGE.lead}</p>
       <TempoPicker cars={cars} />
@@ -45,6 +53,7 @@ export default function TempoPage() {
         ))}
       </ul>
       <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted">{TEMPO_PAGE.missing}</p>
+      <ViewCount event="tempo" />
     </div>
   );
 }

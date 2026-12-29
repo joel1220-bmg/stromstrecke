@@ -3,7 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { formatDeSpan, formatDeUnit } from "@/components/ui/Num";
 import { AUTO_MONTHS, OVERVIEW_OUTDOOR_C, OVERVIEW_SPEED, autoPageData, carsByBrand, overviewRange } from "@/lib/autopage";
-import { AUTO_PAGE, MONTH_LABEL, fillCopy } from "@/lib/copy";
+import { AUTO_PAGE, MONTH_LABEL, TEMPO_PAGE, fillCopy } from "@/lib/copy";
 import { getCars } from "@/lib/engine/evaluate";
 import { formatCarName } from "@/lib/engine/labels";
 import { BASE_URL, breadcrumbs, pageMeta, withSuffix } from "@/lib/seo";
@@ -51,6 +51,12 @@ export default function AutoOverviewPage() {
       <h1 className="serif text-3xl text-paper sm:text-4xl">{AUTO_PAGE.overviewTitle}</h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink">{AUTO_PAGE.overviewLead}</p>
       <p className="mt-2 text-sm text-muted">{fillCopy(AUTO_PAGE.overviewNote, { persons: String(autoPageData(getCars()[0]).persons) })}</p>
+      <p className="mt-4 text-ink">
+        {TEMPO_PAGE.overviewHint}{" "}
+        <Link href="/tempo/" className="text-accent underline underline-offset-4 hover:text-accent-strong">
+          {TEMPO_PAGE.overviewLink}
+        </Link>
+      </p>
       {groups.map(({ brand, cars }) => (
         <section key={brand} className="mt-8">
           <h2 className="serif text-xl text-paper">{brand}</h2>

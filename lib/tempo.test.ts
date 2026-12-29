@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SEO_PAGE } from "./copy";
 import { getCars } from "./engine/evaluate";
 import { tempoCars, tempoVerdict } from "./tempo";
 
@@ -22,5 +23,11 @@ describe("110 or 130 km/h", () => {
     const cars = tempoCars();
     expect(cars.find((c) => c.id === "leapmotor-t03")?.verdict).toBe("slow");
     expect(cars.find((c) => c.id === "hyundai-ioniq6")?.verdict).toBe("fast");
+  });
+});
+
+describe("the home page description", () => {
+  it("names the real number of cars", () => {
+    expect(SEO_PAGE.homeDescription).toContain(`${getCars().length} Modelle`);
   });
 });
