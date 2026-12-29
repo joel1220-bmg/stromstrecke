@@ -306,15 +306,15 @@
       "model": "G580 mit EQ Technologie",
       "body": "crossover",
       "seats": 5,
-      "listEur": 142622,
-      "usableKwh": 108.0,
-      "wltpKm": 473,
+      "listEur": 143669,
+      "usableKwh": 117,
+      "wltpKm": 479,
       "highwayKwhPer100": 32.0,
-      "dcPeakKw": 200,
+      "dcPeakKw": 210,
       "heatPump": true,
       "colorHex": "#4A4E4D",
-      "asOf": "2026-09-13",
-      "notes": "UNVERIFIED (13.09.2026): all figures from memory, and this car is the most extreme case in the catalog on purpose — a very large (108 kWh usable) battery that still gives a mediocre real Autobahn range because the vehicle is a tall, heavy, boxy off-roader. highwayKwhPer100 32.0 is an estimate, not a measured figure, built to be clearly worse than its WLTP-implied consumption (~22.8 kWh/100 km) rather than sourced from a test. Check every field, especially usableKwh and highwayKwhPer100, against Mercedes' data sheet before go-live."
+      "asOf": "2026-12-27",
+      "notes": "Abgeglichen 27.12.2026: Grundpreis 143.669 Euro, 117 kWh netto, 479 km WLTP und 210 kW DC laut ADAC-Autokatalog (G 580 EQ, ab 03/26). highwayKwhPer100 32.0 bleibt eine SCHAETZUNG; Tests nennen auf der Autobahn rund 38 bis 40 kWh/100 km (auto motor und sport, Elektroauto-News), der Wert hier ist also eher guenstig."
     },
     {
       "id": "audi-q6-etron",
@@ -602,7 +602,7 @@
       "heatPump": false,
       "colorHex": "#6A6E75",
       "asOf": "2026-09-13",
-      "notes": "UNVERIFIED (13.09.2026): alle Angaben aus dem Gedaechtnis, hinzugefuegt, um den Katalog auf Marktbreite zu bringen. Jede Zahl vor Go-Live gegen eine Primaerquelle pruefen, besonders wltpKm und dcPeakKw."
+      "notes": "Abgeglichen 27.12.2026: Preis 18.900 Euro und 36 kWh laut EV Database, 265 km WLTP und 48 kW DC laut Datenblaettern. highwayKwhPer100 weiter geschaetzt."
     },
     {
       "id": "peugeot-e208",
@@ -802,15 +802,15 @@
       "model": "Epiq Selection",
       "body": "crossover",
       "seats": 5,
-      "listEur": 28500,
-      "usableKwh": 54.0,
-      "wltpKm": 425,
+      "listEur": 35600,
+      "usableKwh": 51.7,
+      "wltpKm": 440,
       "highwayKwhPer100": 17.8,
-      "dcPeakKw": 120,
+      "dcPeakKw": 105,
       "heatPump": true,
       "colorHex": "#4A6A52",
-      "asOf": "2026-09-13",
-      "notes": "UNVERIFIED (13.09.2026): alle Angaben aus dem Gedaechtnis, hinzugefuegt, um den Katalog auf Marktbreite zu bringen. Jede Zahl vor Go-Live gegen eine Primaerquelle pruefen, besonders wltpKm und dcPeakKw."
+      "asOf": "2026-12-27",
+      "notes": "Abgeglichen 27.12.2026: Epiq 55. Preis 35.600 Euro fuer die Linie Selection (Skoda-Preisliste, AUTO BILD); 51,7 kWh nutzbar, 440 km WLTP und 105 kW DC laut EV Database 3622. Vorher standen hier 28.500 Euro, 54 kWh und 120 kW aus dem Gedaechtnis. highwayKwhPer100 weiter geschaetzt."
     },
     {
       "id": "opel-frontera",

@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChargingScene } from "@/components/showroom/ChargingScene";
 import { JsonLd } from "@/components/JsonLd";
+import { TempoPicker } from "@/components/TempoPicker";
 import { ViewCount } from "@/components/ViewCount";
-import { AUTO_PAGE, COPY, LANDING_TILES } from "@/lib/copy";
+import { AUTO_PAGE, COPY, LANDING_TILES, TEMPO_PAGE } from "@/lib/copy";
 import { BASE_URL, SITE } from "@/lib/seo";
+import { tempoCars } from "@/lib/tempo";
 
 /* Per page, never in the layout: a canonical set on the root element is
    inherited by every route, so /berater would name the home page as the
@@ -40,6 +42,14 @@ export default function HomePage() {
           description: COPY.landingLead,
         }}
       />
+      <section className="mb-12 rounded-2xl border border-line bg-surface p-5 sm:p-7">
+        <h2 className="serif text-2xl text-paper">{TEMPO_PAGE.homeHeading}</h2>
+        <p className="mt-2 text-ink">{TEMPO_PAGE.homeBody}</p>
+        <TempoPicker cars={tempoCars()} />
+        <Link href="/tempo/" className="mt-4 inline-flex min-h-11 items-center text-accent hover:underline">
+          {TEMPO_PAGE.homeLink}
+        </Link>
+      </section>
       <section className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
         <div className="max-w-xl">
           <p className="text-sm font-medium uppercase tracking-[0.16em] text-gold">

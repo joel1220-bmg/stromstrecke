@@ -517,6 +517,30 @@ export const AUTO_PAGE = {
   calcBack: "Zurück zur Übersicht für den {car}",
 } as const;
 
+/* The /tempo/ page and its box on the home page: 110 or 130 km/h. */
+export const TEMPO_PAGE = {
+  metaTitle: "110 oder 130 km/h: Wann kommt das E-Auto früher an?",
+  metaDescription:
+    "Hamburg–München im Januar: Für {n} E-Autos steht hier, ob 110 oder 130 km/h schneller ans Ziel führt, mit Ladestopps und Fahrzeit als Spanne.",
+  h1: "110 oder 130: Womit kommen Sie früher an?",
+  lead: "Schneller fahren leert den Akku früher. Autos, die langsam laden, verlieren die gewonnene Zeit an der Säule wieder. Wählen Sie Ihr Auto.",
+  note: "Gerechnet für {km} von Hamburg nach München im Januar, voller Akku am Start, {persons} Personen. Jede Zeit ist eine Spanne mit Laden. Das Urteil vergleicht die Mitte der Spannen. Bei weniger als {even} Minuten Abstand oder wenn sich die Spannen widersprechen, steht „kaum ein Unterschied“.",
+  missing:
+    "Der Dacia Spring Electric 65 fehlt hier, weil er laut Hersteller höchstens 125 km/h fährt. Fahrzeugdaten einzelner Autos sind noch nicht abschließend geprüft.",
+  pick: "Welches E-Auto?",
+  pickEmpty: "Auto auswählen",
+  slow: "110 km/h ist früher da, etwa {min} Minuten",
+  fast: "130 km/h ist früher da, etwa {min} Minuten",
+  even: "Kaum ein Unterschied",
+  stops: "Ladestopps",
+  more: "Alles zu diesem Auto",
+  calc: "Selbst rechnen",
+  tableHeading: "Alle Autos, nach Vorteil für 110 km/h",
+  homeHeading: "110 oder 130: Womit kommt Ihr Auto früher an?",
+  homeBody: "Auto auswählen und die Fahrt von Hamburg nach München im Januar vergleichen.",
+  homeLink: "Alle Autos vergleichen",
+} as const;
+
 /*
  * Added 29.12.2026. Every amount here was read on the linked page on
  * OFFER_AS_OF (lib/offers.ts) and has to be read again before a later deploy.

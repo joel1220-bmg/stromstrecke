@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const carPages = getCars().flatMap((car) => [`/auto/${car.id}/`, `/auto/${car.id}/rechner/`]);
   /* Car pages carry the catalogue date: it moves only when the data does. */
   const asOf = catalogAsOf();
-  return ["/", "/berater/", "/auto/", ...carPages, "/geld/", "/impressum/", "/datenschutz/"].map((path) => ({
+  return ["/", "/berater/", "/auto/", "/tempo/", ...carPages, "/geld/", "/impressum/", "/datenschutz/"].map((path) => ({
     url: `${BASE}${path}`,
     ...(asOf && path.startsWith("/auto/") ? { lastModified: asOf } : {}),
   }));
