@@ -517,6 +517,33 @@ export const AUTO_PAGE = {
   calcBack: "Zurück zur Übersicht für den {car}",
 } as const;
 
+/*
+ * Added 29.12.2026. Every amount here was read on the linked page on
+ * OFFER_AS_OF (lib/offers.ts) and has to be read again before a later deploy.
+ * `unpaid` is a statement of fact and has to stay true.
+ */
+export const OFFER_PAGE = {
+  link: "Geld fürs E-Auto",
+  metaTitle: "Geld fürs E-Auto: THG-Prämie, Zuschuss, Autostrom",
+  metaDescription:
+    "Was E-Auto-Fahrer zurückbekommen können: jährliche THG-Prämie, Zuschuss beim Neukauf und eigener Stromtarif für zu Hause.",
+  h1: "Was Ihnen Ihr E-Auto zurückbringt",
+  lead: "Eine jährliche Prämie, ein Zuschuss beim Kauf und günstigerer Strom zu Hause. Suchen Sie sich heraus, was zu Ihnen passt.",
+  unpaid: "Wir bekommen kein Geld für diese Links.",
+  jumpLabel: "Schnellauswahl",
+  jumpDriving: "Ich fahre schon elektrisch",
+  jumpThinking: "Ich überlege noch",
+  asOf: "Beträge und Bedingungen Stand {date}. Sie ändern sich oft. Es gilt, was der Anbieter Ihnen im Antrag nennt.",
+  back: "Zurück zur Übersicht",
+  leaving: "Sie verlassen damit Stromstrecke.",
+  teaserHeading: "Fahren Sie schon elektrisch?",
+  teaserText:
+    "Dann können Sie sich jedes Jahr die THG-Prämie holen. Für 2027 gibt es derzeit fest bis etwa 230\u00a0€.",
+  teaserButton: "THG-Prämie ansehen",
+  teaserElse: "Noch nicht?",
+  teaserElseLink: "Bis zu 6.000\u00a0€ Zuschuss beim Neukauf",
+} as const;
+
 /** Fill {placeholders} in an AUTO_PAGE string. Unknown keys stay visible. */
 /* Descriptions for pages that had only the landing text. Added 11.11.2026. */
 export const SEO_PAGE = {

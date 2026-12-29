@@ -56,7 +56,7 @@ export default function DatenschutzPage() {
         Stromstrecke rechnet ausschließlich in Ihrem Browser. Nur wenn Sie „Angaben merken“ ankreuzen,
         speichert dieser Browser den Entwurf in <code>localStorage</code>. Ohne Haken speichert
         Stromstrecke nichts in Ihrem Browser. Es gibt kein Nutzerkonto, keinen Server für Ihre Fahrdaten, keinen Newsletter
-        und keine Tracker oder Werbung.
+        und keine Tracker oder bezahlte Werbung.
       </p>
       <p className="mt-2 text-muted">{COPY.privacy}</p>
       <p className="mt-2 text-muted">{COPY.remember}</p>
@@ -76,6 +76,20 @@ export default function DatenschutzPage() {
         Skript, das lima-city in jede Seite einfügt. Beide enthalten nur den festen Wert „a“ und
         damit keine Kennung, an der Sie wiedererkannt werden könnten, und gelten bis März 2034.
         Stromstrecke liest diese Cookies nicht und nutzt sie weder für Werbung noch für Tracking.
+      </p>
+
+      <h2 className="serif mt-8 text-xl text-gold">Links zu anderen Anbietern</h2>
+      <p className="mt-2 text-paper">
+        Unter „Geld fürs E-Auto“ verlinken wir auf Angebote anderer Anbieter. Auf diesen Seiten zählen
+        wir, wie oft sie am Tag aufgerufen werden. Dafür lädt die Seite ein unsichtbares Bild von
+        unserem eigenen Webspace. Gespeichert werden nur das Datum, der Name der Seite und die Anzahl
+        der Aufrufe, keine IP-Adresse und keine Kennung. Wir setzen dafür keine Cookies und können
+        einzelne Personen nicht wiedererkennen. So sehen wir, welche Themen gefragt sind (Art. 6 Abs. 1
+        lit. f DSGVO).
+      </p>
+      <p className="mt-2 text-paper">
+        Erst wenn Sie auf den Link zu einem Anbieter klicken, rufen Sie dessen Seite auf. Dort gilt
+        die Datenschutzerklärung des Anbieters.
       </p>
 
       <h2 className="serif mt-8 text-xl text-gold">E-Mail</h2>

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import climateJson from "@/data/climate-months.de.json";
 import { formatDeSpan, formatDeUnit } from "@/components/ui/Num";
 import { JsonLd } from "@/components/JsonLd";
+import { OfferTeaser } from "@/components/OfferTeaser";
 import { AUTO_MONTHS, AUTO_ROUTE_ID, autoPageData, carById, comparableCars } from "@/lib/autopage";
 import { AUTO_PAGE, BODY_CHIP, COPY, MONTH_LABEL, fillCopy } from "@/lib/copy";
 import { breadcrumbs, isoToDe, pageMeta, withSuffix } from "@/lib/seo";
@@ -170,6 +171,8 @@ export default async function AutoPage({ params }: { params: Promise<{ id: strin
           </li>
         </ul>
       </section>
+
+      <OfferTeaser />
 
       <section className="mt-10">
         <h2 className="serif text-2xl text-paper">{AUTO_PAGE.similarHeading}</h2>
