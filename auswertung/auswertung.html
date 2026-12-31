@@ -128,6 +128,7 @@ function show(texts, demo) {
     ["Startseite aufgerufen", num(sum(rows, ["start"]))],
     ["„110 oder 130“ aufgerufen", num(sum(rows, ["tempo"]))],
     ["„Reichweite im Winter“ aufgerufen", num(sum(rows, ["winter"]))],
+    ["„Diesel oder E-Auto“ aufgerufen", num(sum(rows, ["diesel"]))],
     ["Auto-Seite mit Hinweisbox aufgerufen", num(carViews)],
     ["In der Hinweisbox geklickt", num(box)],
     ["Übersicht „Geld fürs E-Auto“ aufgerufen", num(sum(rows, ["geld"]))],
@@ -167,7 +168,7 @@ function show(texts, demo) {
     return [name, num(views), num(clicks), pct(clicks, views)];
   })));
 
-  const allViews = ["start", "tempo", "winter", "auto", "geld", ...OFFERS.map((o) => o[0])];
+  const allViews = ["start", "tempo", "winter", "diesel", "auto", "geld", ...OFFERS.map((o) => o[0])];
   const sources = values(rows, "quelle");
   section("Woher kommen die Besucher?", sources.length
     ? table(["Eigener Link", "Aufrufe"], sources.map((q) => [q, num(sum(rows, allViews, "quelle", q))]))

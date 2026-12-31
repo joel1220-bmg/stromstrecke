@@ -613,6 +613,36 @@ export const WINTER_PAGE = {
   note: "Berechnet, nicht gemessen: deutsches Monatsmittel für Januar, voller Akku am Start, 2 Personen an Bord. Sortiert nach der Mitte der Spanne bei 130 km/h. Autos mit fast gleicher Spanne liegen praktisch gleichauf.",
   link: "Welche E-Autos im Winter am weitesten kommen",
 } as const;
+/* Added 31.12.2026: the question readers of the videos asked most. "Hält mit" is
+   only said when the slow end of the span does. */
+export const DIESEL_PAGE = {
+  nav: "Diesel oder E-Auto",
+  metaTitle: "Diesel oder E-Auto auf Langstrecke: wer ist früher da?",
+  metaDescription:
+    "Hamburg–München im Winter bei 130 km/h: So viel länger brauchen {n} E-Autos als ein Diesel, mit Ladestopps und jeder Zeit als Spanne.",
+  h1: "Diesel oder E-Auto: Wer ist früher in München?",
+  lead: "Von Hamburg nach München sind es {km}. Bei 130 km/h fährt jedes Auto dafür etwa {drive} h. Danach zählen nur noch die Pausen. Das schnellste E-Auto in unserer Liste, der {best}, braucht im Januar mit Laden {bestTime} h.",
+  breakLegend: "Wie lange machen Sie mit dem Diesel Pause?",
+  breakNone: "Gar nicht",
+  breakMin: "{min} Minuten",
+  dieselTime: "Der Diesel braucht damit etwa {time} h, wenn die Straße frei ist.",
+  summary: "Von {n} E-Autos können {can} damit mithalten, wenn es gut läuft. {later} kommen nach unserer Rechnung später an.",
+  summaryNone: "Ohne Pause ist der Diesel nach unserer Rechnung früher da als alle {n} E-Autos.",
+  pick: "Wie schneidet Ihr Auto ab?",
+  pickEmpty: "Auto auswählen",
+  more: "Alles zu diesem Auto",
+  together: "Hält mit",
+  maybe: "Kann mithalten",
+  row: "Fahrt mit Laden: {time} h · Ladestopps: {stops}",
+  listHeading: "Alle E-Autos gegen den Diesel",
+  listNote: "Das schnellste zuerst, sortiert nach der Mitte der Spanne. Der Vergleich richtet sich nach der Pause, die Sie oben gewählt haben.",
+  whyHeading: "Warum der Diesel auf dieser Strecke oft vorn liegt",
+  why: "Ein voller Tank reicht meist für die ganze Fahrt. Ein E-Auto muss unterwegs laden, im Winter bei 130 km/h öfter als im Sommer. Wie viel Zeit das kostet, hängt davon ab, wie groß der Akku ist und wie schnell er lädt.",
+  fitHeading: "Wann das E-Auto kaum Zeit kostet",
+  fit: "Wenn Sie ohnehin Pause machen. Während Sie essen oder zur Toilette gehen, lädt das Auto. Wer die Strecke dagegen am Stück durchfährt, ist mit dem Diesel früher da.",
+  note: "Berechnet, nicht gemessen: {km} im Januar, durchgehend 130 km/h, voller Akku am Start, {persons} Personen. Angenommen: Der Diesel muss nicht tanken. Stau, Baustellen und Tempolimits fehlen für beide. „Mithalten“ heißt höchstens {even} Minuten später.",
+  link: "Diesel oder E-Auto: wer ist früher da?",
+} as const;
 export const SEO_PAGE = {
   homeDescription:
     "Wie weit kommt ein E-Auto auf der Autobahn wirklich, und sind Sie mit 110 oder 130 km/h früher da? Ehrlich gerechnet für 106 Modelle, im Sommer und im Winter.",

@@ -10,9 +10,9 @@ import { TempoTimes } from "@/components/TempoTimes";
 import { ViewCount } from "@/components/ViewCount";
 import { AUTO_MONTHS, autoPageData, carById, comparableCars, sameBrand } from "@/lib/autopage";
 import { teaserVariant } from "@/lib/count";
-import { AUTO_PAGE, BODY_CHIP, COPY, MONTH_LABEL, TEMPO_PAGE, WINTER_PAGE, fillCopy } from "@/lib/copy";
+import { AUTO_PAGE, BODY_CHIP, COPY, MONTH_LABEL, DIESEL_PAGE, TEMPO_PAGE, WINTER_PAGE, fillCopy } from "@/lib/copy";
 import { breadcrumbs, fittingTitle, isoToDe, pageMeta } from "@/lib/seo";
-import { catalogAsOf, getCars } from "@/lib/engine/evaluate";
+import { getCars } from "@/lib/engine/evaluate";
 import { formatCarName } from "@/lib/engine/labels";
 import type { Car } from "@/lib/engine/types";
 import { tempoCars } from "@/lib/tempo";
@@ -77,7 +77,6 @@ export default async function AutoPage({ params }: { params: Promise<{ id: strin
   const data = autoPageData(car);
   const tempo = tempoById.get(car.id);
   const name = formatCarName(car);
-  const asOf = catalogAsOf();
   const speed = (s: number) => formatDeUnit(s, "km/h");
   /* January at 130 km/h: the case beginners worry about, used for the facts,
      the comparison and the ranking below. */
@@ -236,8 +235,11 @@ export default async function AutoPage({ params }: { params: Promise<{ id: strin
             worst: formatCarName(byMid[byMid.length - 1].car),
           })}
         </p>
-        <Link href="/winter/" className="mt-2 inline-flex min-h-11 items-center text-accent hover:underline">
+        <Link href="/winter/" className="mt-2 mr-6 inline-flex min-h-11 items-center text-accent hover:underline">
           {WINTER_PAGE.link}
+        </Link>
+        <Link href="/diesel/" className="inline-flex min-h-11 items-center text-accent hover:underline">
+          {DIESEL_PAGE.link}
         </Link>
         {siblings.length > 0 ? (
           <>
@@ -277,7 +279,7 @@ export default async function AutoPage({ params }: { params: Promise<{ id: strin
 
       <p className="mt-10 text-sm text-muted">
         {fillCopy(AUTO_PAGE.listPrice, { price: formatDeUnit(car.listEur, "€") })}.{" "}
-        {fillCopy(COPY.carDataNote, { asOf: isoToDe(asOf ?? car.asOf) })} {COPY.carDataReport}
+        {fillCopy(COPY.carDataNote, { asOf: isoToDe(car.asOf) })} {COPY.carDataReport}
       </p>
       <ViewCount event="auto" car={car.id} variant={teaserVariant(car.id)} />
     </article>

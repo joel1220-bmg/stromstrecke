@@ -3,7 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { formatDeSpan, formatDeUnit } from "@/components/ui/Num";
 import { AUTO_MONTHS, OVERVIEW_OUTDOOR_C, OVERVIEW_SPEED, autoPageData, carsByBrand, overviewRange } from "@/lib/autopage";
-import { AUTO_PAGE, MONTH_LABEL, TEMPO_PAGE, WINTER_PAGE, fillCopy } from "@/lib/copy";
+import { AUTO_PAGE, MONTH_LABEL, DIESEL_PAGE, TEMPO_PAGE, WINTER_PAGE, fillCopy } from "@/lib/copy";
 import { getCars } from "@/lib/engine/evaluate";
 import { formatCarName } from "@/lib/engine/labels";
 import { BASE_URL, breadcrumbs, pageMeta, withSuffix } from "@/lib/seo";
@@ -60,6 +60,11 @@ export default function AutoOverviewPage() {
       <p className="mt-2 text-ink">
         <Link href="/winter/" className="text-accent underline underline-offset-4 hover:text-accent-strong">
           {WINTER_PAGE.link}
+        </Link>
+      </p>
+      <p className="mt-2 text-ink">
+        <Link href="/diesel/" className="text-accent underline underline-offset-4 hover:text-accent-strong">
+          {DIESEL_PAGE.link}
         </Link>
       </p>
       {groups.map(({ brand, cars }) => (

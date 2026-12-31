@@ -3,7 +3,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { TempoPicker } from "@/components/TempoPicker";
 import { ViewCount } from "@/components/ViewCount";
 import { formatDeUnit } from "@/components/ui/Num";
-import { TEMPO_PAGE, WINTER_PAGE, fillCopy } from "@/lib/copy";
+import { DIESEL_PAGE, TEMPO_PAGE, WINTER_PAGE, fillCopy } from "@/lib/copy";
 import { breadcrumbs, pageMeta } from "@/lib/seo";
 import { EVEN_MIN, TEMPO_PERSONS, tempoCars, tempoRoute } from "@/lib/tempo";
 
@@ -57,9 +57,14 @@ export default function TempoPage() {
         ))}
       </ul>
       <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted">{TEMPO_PAGE.missing}</p>
-      <Link href="/winter/" className="mt-3 inline-flex min-h-11 items-center text-accent hover:underline">
-        {WINTER_PAGE.link}
-      </Link>
+      <p className="mt-3 flex flex-wrap gap-x-6">
+        <Link href="/winter/" className="inline-flex min-h-11 items-center text-accent hover:underline">
+          {WINTER_PAGE.link}
+        </Link>
+        <Link href="/diesel/" className="inline-flex min-h-11 items-center text-accent hover:underline">
+          {DIESEL_PAGE.link}
+        </Link>
+      </p>
       <ViewCount event="tempo" />
     </div>
   );

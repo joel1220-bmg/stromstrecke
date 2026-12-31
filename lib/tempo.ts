@@ -1,5 +1,6 @@
 import climateJson from "@/data/climate-months.de.json";
 import { AUTO_MONTHS, AUTO_ROUTE_ID, autoPageData } from "@/lib/autopage";
+import { clock } from "@/lib/dieselgap";
 import { getCars, getRoute } from "@/lib/engine/evaluate";
 import { formatCarName } from "@/lib/engine/labels";
 import { computeRange, computeTripPlan, outdoorForMonth } from "@/lib/engine/range";
@@ -21,7 +22,7 @@ export const EVEN_MIN = 15;
 /** Cannot reach 130 km/h, according to the manufacturer. */
 const TOO_SLOW = ["dacia-spring"];
 
-function fastCars(): Car[] {
+export function fastCars(): Car[] {
   return getCars().filter((car) => !TOO_SLOW.includes(car.id));
 }
 
@@ -44,16 +45,11 @@ export interface TempoCar {
   fast: { stops: number; time: string };
 }
 
-function clock(min: number): string {
-  const m = Math.round(min);
-  return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
-}
-
 export function tempoRoute() {
   return getRoute(AUTO_ROUTE_ID)!;
 }
 
-function trip(car: Car, speedKph: SpeedKph) {
+export function trip(car: Car, speedKph: SpeedKph) {
   const outdoorC = outdoorForMonth(climate.months, AUTO_MONTHS.winter);
   const range = computeRange(car, outdoorC, speedKph, TEMPO_START_SOC, TEMPO_PERSONS);
   return computeTripPlan(

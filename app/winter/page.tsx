@@ -2,7 +2,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { ViewCount } from "@/components/ViewCount";
 import { formatDeSpan } from "@/components/ui/Num";
-import { TEMPO_PAGE, WINTER_PAGE, fillCopy } from "@/lib/copy";
+import { DIESEL_PAGE, TEMPO_PAGE, WINTER_PAGE, fillCopy } from "@/lib/copy";
 import { formatCarName } from "@/lib/engine/labels";
 import { BASE_URL, breadcrumbs, pageMeta, withSuffix } from "@/lib/seo";
 import { winterRanking } from "@/lib/tempo";
@@ -73,6 +73,9 @@ export default function WinterPage() {
           </li>
         ))}
       </ol>
+      <Link href="/diesel/" className="mt-4 inline-flex min-h-11 items-center text-accent hover:underline">
+        {DIESEL_PAGE.link}
+      </Link>
       <ViewCount event="winter" />
     </div>
   );

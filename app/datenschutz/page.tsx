@@ -80,8 +80,8 @@ export default function DatenschutzPage() {
 
       <h2 className="serif mt-8 text-xl text-gold">Anonyme Zählung</h2>
       <p className="mt-2 text-paper">
-        Wir zählen, wie oft die Startseite, die Seiten „110 oder 130“ und „Reichweite
-        im Winter“, die Auto-Seiten und die Seiten unter „Geld fürs E-Auto“ aufgerufen werden, wie oft jemand dort auf unsere Hinweise oder auf Links zu Anbietern klickt
+        Wir zählen, wie oft die Startseite, die Seiten „110 oder 130“, „Reichweite
+        im Winter“ und „Diesel oder E-Auto“, die Auto-Seiten und die Seiten unter „Geld fürs E-Auto“ aufgerufen werden, wie oft jemand dort auf unsere Hinweise oder auf Links zu Anbietern klickt
         und was auf unsere freiwilligen Fragen geantwortet wird. Dafür lädt die Seite ein unsichtbares
         Bild von unserem eigenen Webspace. Bei einem Klick schickt sie eine kurze Meldung dorthin.
       </p>
